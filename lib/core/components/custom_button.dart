@@ -3,20 +3,39 @@ import 'package:myapp6/core/utils/TextStyle.dart';
 import 'package:myapp6/core/utils/colors.dart';
 
 class CustomButton extends StatelessWidget {
+  final double width;
+  final double height;
+  final Color? bgColor;
+  final Color? textColor;
+  final String text;
+  final Function() onpressed;
+  const CustomButton({
+    super.key,
+    this.width = 250,
+    this.height = 50,
+    this.bgColor,
+    this.textColor,
+    required this.text,
+    required this.onpressed,
+  });
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 50,
-      width: 250,
+      height: height,
+      width: width,
       child: ElevatedButton(
-        onPressed: () {},
+        onPressed: onpressed,
         child: Text(
-          "Upload Photo",
-          style: getTitleTextStyle(15, AppColor.WhiteColor, FontWeight.bold),
+          text,
+          style: getTitleTextStyle(
+            15,
+            textColor ?? AppColor.WhiteColor,
+            FontWeight.bold,
+          ),
         ),
 
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColor.primaryColor,
+          backgroundColor: bgColor ?? AppColor.primaryColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
           ),
